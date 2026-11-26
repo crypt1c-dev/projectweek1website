@@ -188,7 +188,12 @@ header h2 {
     background: rgba(163, 164, 218, 0.30);
 }
 
-.button a {
+a.button {
+    text-decoration: none;
+}
+
+.button a,
+.button .button-label {
     text-decoration: none;
     color: var(--Default-White, #FFF);
     font-family: "Exo 2";
@@ -209,7 +214,8 @@ header h2 {
     fill: #443DFF;
 }
 
-.button:hover a {
+.button:hover a,
+.button:hover .button-label {
     color: #443DFF;
 }
 

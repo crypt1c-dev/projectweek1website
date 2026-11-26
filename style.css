@@ -49,8 +49,6 @@ h3 {
 
 
 #home,
-#projecten,
-#blog,
 #contact {
     background-color: #222222;
 }
@@ -156,11 +154,17 @@ HEADER
     justify-content: center;
     gap: 4rem;
     min-height: 100vh;
+
+    view-timeline: --hero block;
 }
 
 .headertxt,
 .headimg {
     flex: 1;
+
+    animation: fade-out linear both;
+    animation-timeline: --hero;
+    animation-range: exit 0% exit 28%;
 }
 
 .headertxt {
@@ -168,10 +172,6 @@ HEADER
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    animation: fade-out linear;
-    animation-timeline: view();
-    animation-range: exit -15rem;
 }
 
 header {
@@ -179,9 +179,9 @@ header {
     padding: 20px;
     height: 100vh;
 
-    animation: header-bg-animation linear;
+    animation: header-fade linear both;
     animation-timeline: view();
-    animation-range: exit -2rem;
+    animation-range: exit 0% exit 34%;
 }
 
 header h1 {
@@ -224,7 +224,12 @@ header img {
     background: rgba(163, 164, 218, 0.30);
 }
 
-.button a {
+a.button {
+    text-decoration: none;
+}
+
+.button a,
+.button .button-label {
     text-decoration: none;
     color: var(--Default-White, #FFF);
     font-family: "Exo 2";
@@ -252,7 +257,8 @@ header img {
     fill: #443DFF;
 }
 
-.button:hover a {
+.button:hover a,
+.button:hover .button-label {
     color: #443DFF;
 }
 
@@ -305,9 +311,9 @@ OVER MIJ
     width: 20rem;
     justify-self: end;
 
-    animation: fade-out2 linear;
-    animation-timeline: view();
-    animation-range: exit -15rem;
+    animation: slide-in-up linear both, fade-out2 linear;
+    animation-timeline: view(), view();
+    animation-range: entry 55% entry 100%, exit -15rem;
 }
 
 #over-mij .container .text {
@@ -317,9 +323,9 @@ OVER MIJ
     gap: 3.56rem;
 
 
-    animation: fade-out2 linear;
-    animation-timeline: view();
-    animation-range: exit -15rem;
+    animation: slide-in-up linear both, fade-out2 linear;
+    animation-timeline: view(), view();
+    animation-range: entry 55% entry 100%, exit -15rem;
 }
 
 #over-mij .container .text p {
@@ -442,19 +448,21 @@ OVER MIJ
 /* 
 Projecten, blog LAYOUT
 */
+@property --cb-bg {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #222222;
+}
+
 #cbcontainer {
     display: grid;
     min-height: 370vh;
     height: auto;
-    background-color: #222222;
+    background-color: var(--cb-bg, #222222);
 
-    animation: sectionanim linear;
+    animation: cb-bg-change linear both;
     animation-timeline: view();
-    animation-range: entry 10% 90%;
-
-    animation: header-bg-animation linear;
-    animation-timeline: view();
-    animation-range: exit -13rem;
+    animation-range: exit 0% exit 60%;
 }
 
 .carousel-wrapper,
@@ -473,9 +481,9 @@ Projecten, blog LAYOUT
     height: 100%;
     pointer-events: none;
     background: linear-gradient(to left,
-            rgba(34, 34, 34, 1) 0%,
-            rgba(34, 34, 34, 0.85) 15%,
-            rgba(34, 34, 34, 0) 100%);
+            var(--cb-bg, #222222) 0%,
+            color-mix(in srgb, var(--cb-bg, #222222) 85%, transparent) 15%,
+            transparent 100%);
     z-index: 2;
 }
 
@@ -488,7 +496,7 @@ PROJECTEN
     height: auto;
     width: 100vw;
 
-    background-color: #222222;
+    background-color: transparent;
 
     overflow: hidden;
     position: relative;
@@ -584,6 +592,15 @@ PROJECTEN
     border-radius: 1.25rem;
 }
 
+.carousel-arrow {
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+}
+
 #projecten #arrow-right {
     right: 2rem;
     top: 60%;
@@ -614,7 +631,8 @@ PROJECTEN
     border: 2px solid #F5F5FF;
 }
 
-#projecten #cardcontainer .card .content .button a {
+#projecten #cardcontainer .card .content .button a,
+#projecten #cardcontainer .card .content .button .button-label {
     text-decoration: none;
     font-family: "Exo 2";
     font-size: 0.875rem;
@@ -637,7 +655,7 @@ PROJECTEN
     box-shadow: 0rem 0rem 1rem #443DFF
 }
 
-#projecten #cardcontainer .card .content .button .btn a:hover {
+#projecten #cardcontainer .card .content .button:hover .button-label {
     transition: 0.5s;
     color: #443DFF;
 }
@@ -904,9 +922,9 @@ CV
     height: 24.875rem;
     justify-self: end;
 
-    animation: fade-out2 linear;
-    animation-timeline: view();
-    animation-range: exit -15rem;
+    animation: slide-in-up linear both, fade-out2 linear;
+    animation-timeline: view(), view();
+    animation-range: entry 0% entry 80%, exit -15rem;
 }
 
 #cv .container .text {
@@ -918,9 +936,9 @@ CV
     justify-items: center;
     align-self: center;
 
-    animation: fade-out2 linear;
-    animation-timeline: view();
-    animation-range: exit -15rem;
+    animation: slide-in-up linear both, fade-out2 linear;
+    animation-timeline: view(), view();
+    animation-range: entry 0% entry 80%, exit -15rem;
 }
 
 #cv .container .text p {
@@ -1117,14 +1135,14 @@ CONTACT
     fill: #443DFF;
 }
 
-#contact .contact .container .socials .arrow-top:hover .svg .svgsvg path {
+#contact .contact .container .socials .arrow-top:hover .svgsvg path {
     transition-duration: 0.5s;
     scale: 1.02;
     box-shadow: 0rem 0rem 1rem #443DFF;
     stroke: #443DFF;
 }
 
-#contact .contact .container .socials .arrow-top .btt span:hover {
+#contact .contact .container .socials .arrow-top span:hover {
     transition: 0.5;
     scale: 1.2;
 }
@@ -1139,15 +1157,36 @@ ANIMATIONS
     }
 }
 
-@keyframes header-bg-animation {
-    15% {
+@keyframes header-fade {
+    from {
         opacity: 1;
     }
 
-    50%,
-    100% {
+    to {
         opacity: 0;
-        scale: 2
+    }
+}
+
+/* Slide up from below with a fade; uses `translate` so it can't clash with fade-out2's `transform` */
+@keyframes slide-in-up {
+    from {
+        opacity: 0;
+        translate: 0 8rem;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes cb-bg-change {
+    from {
+        --cb-bg: #222222;
+    }
+
+    to {
+        --cb-bg: #f5f5f5;
     }
 }
 
@@ -1173,18 +1212,3 @@ ANIMATIONS
         background-color: #222222;
     }
 }
-
-@keyframes sectionanim {
-    0% {
-        opacity: 1;
-        background-color: #F5F5FF;
-    }
-
-    70%,
-    100% {
-        opacity: 1;
-        background-color: #222222;
-    }
-}
-
-/* MEDIAQUERIES */

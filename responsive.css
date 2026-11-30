@@ -433,11 +433,11 @@
     flex-direction: column;
     text-align: center;
     padding: 2rem;
+
   }
 
-  .headimg img {
-    width: 80%;
-    max-width: 350px;
+  .headimg {
+    display: none;
   }
 
   h1 {

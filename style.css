@@ -145,6 +145,23 @@ nav ul li a {
     transform: scaleX(1);
 }
 
+/*
+Progress 
+*/
+.progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 8px;
+    background: #443DFF;
+    transform-origin: left;
+    animation: grow linear;
+    animation-timeline: scroll();
+    z-index: 999;
+}
+@keyframes grow {
+    from{scale: 0 1;}
+}
+
 /* 
 HEADER 
 */

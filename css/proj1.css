@@ -1,6 +1,36 @@
 /* 
 GLOBAL STYLES
 */
+
+:root {
+    color-scheme: light dark;
+
+    /* Past zich aan */
+    --bg: light-dark(#f5f5f5, #171717);
+    --text: light-dark(#333333, #e6e6f0);
+    --heading: light-dark(var(--accent), var(--accent-soft));
+    --track: light-dark(#333333, #454545);
+    --bar-fill: light-dark(var(--accent), var(--accent-soft));
+
+    /* Merk / altijd-donkere vlakken: in beide thema's gelijk */
+    --accent: #443DFF;
+    --accent-soft: #9794FF;
+    --surface-dark: #222222;
+    --on-dark: #F5F5FF;
+    --glow: 0 0 1rem var(--accent);
+}
+
+:root:has(#theme-light:checked) {
+    color-scheme: light;
+}
+
+:root:has(#theme-dark:checked) {
+    color-scheme: dark;
+}
+
+/* 
+GLOBAL STYLES
+*/
 html {
     scroll-behavior: smooth;
 }
@@ -9,10 +39,16 @@ html {
     margin: 0;
 }
 
+html,
+body {
+    width: 100%;
+    overflow-x: clip;
+}
+
 body {
     font-family: "Red Hat Display", sans-serif;
-    background-color: #f5f5f5;
-    color: #333333;
+    background-color: var(--bg);
+    color: var(--text);
     overflow-x: hidden;
     width: 100vw;
 }
@@ -20,16 +56,17 @@ body {
 p {
     font-family: "Red Hat Display", sans-serif;
     font-size: 1em;
+    margin: 1rem;
 }
 
 h2 {
     font-family: "Red Hat Display", sans-serif;
-    color: #443DFF;
+    color: var(--accent);
     font-size: 2.5rem;
 }
 
 .h2_black {
-    color: #9794FF;
+    color: var(--accent-soft);
 }
 
 h3 {
@@ -39,7 +76,7 @@ h3 {
     font-weight: 700;
     line-height: normal;
     text-transform: uppercase;
-    color: #9794FF;
+    color: var(--accent-soft);
 }
 
 /*
@@ -49,7 +86,7 @@ OVER MIJ
     display: grid;
     height: 100vh;
     width: 100vw;
-    background-color: #22222200;
+    background-color: var(--bg);
     grid-template-columns: repeat(1, 1fr 1.5fr);
     grid-template-areas:
         "proj1img proj1";
@@ -87,21 +124,22 @@ OVER MIJ
     align-items: center;
     gap: 0.625rem;
 
-    color: #f5f5ff;
-    background-color: #443DFF;
+    color: var(--on-dark);
+    background-color: var(--accent);
 
     border-radius: 1.5rem;
 }
+
 #proj1 .container .text .button .btn .btninner:hover {
     transition: 0.5s;
-    background-color: #f5f5ff;
-    color: #443DFF;
-    border: 0.1rem solid #443DFF;
+    background-color: var(--on-dark);
+    color: var(--accent);
+    border: 0.1rem solid var(--accent);
 }
 
 #proj1 .container .text .button .btn .btninner:hover svg path {
     transition: 0.5s;
-    stroke: #443DFF;
+    stroke: var(--accent);
 }
 
 
@@ -109,7 +147,7 @@ OVER MIJ
     text-decoration: none;
 }
 
-#proj1 .container .text .button .btn .btninner  {
+#proj1 .container .text .button .btn .btninner {
     text-decoration: none;
     font-family: "Exo 2";
     font-size: 0.875rem;

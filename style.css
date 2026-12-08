@@ -1,3 +1,52 @@
+/*
+TOKENS + THEMA (auto / licht / donker)
+
+- color-scheme: "light dark" = volg het systeem (auto).
+- light-dark(licht, donker) kiest per token automatisch de juiste waarde.
+- De keuze zit in drie radio's (name="theme"); :has() zet color-scheme op :root.
+- Tokens zonder light-dark() zijn bewust in beide thema's gelijk.
+*/
+:root {
+    color-scheme: light dark;
+
+    /* Past zich aan */
+    --bg: light-dark(#f5f5f5, #171717);
+    --text: light-dark(#333333, #e6e6f0);
+    --heading: light-dark(var(--accent), var(--accent-soft));
+    --track: light-dark(#333333, #454545);
+    --bar-fill: light-dark(var(--accent), var(--accent-soft));
+
+    /* Merk / altijd-donkere vlakken: in beide thema's gelijk */
+    --accent: #443DFF;
+    --accent-soft: #9794FF;
+    --surface-dark: #222222;
+    --nav-bg: #110E0E;
+    --card-bg: #363636;
+    --on-dark: #F5F5FF;
+    --glow: 0 0 1rem var(--accent);
+}
+
+/* De gebruiker kiest expliciet: overschrijf "light dark" */
+:root:has(#theme-light:checked) {
+  color-scheme: light;
+}
+
+:root:has(#theme-dark:checked) {
+  color-scheme: dark;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
 /* 
 GLOBAL STYLES
 */
@@ -17,8 +66,8 @@ body {
 
 body {
     font-family: "Red Hat Display", sans-serif;
-    background-color: #f5f5f5;
-    color: #333333;
+    background-color: var(--bg);
+    color: var(--text);
 }
 
 p {
@@ -28,12 +77,12 @@ p {
 
 h2 {
     font-family: "Red Hat Display", sans-serif;
-    color: #443DFF;
+    color: var(--heading);
     font-size: 2.5rem;
 }
 
 .h2_black {
-    color: #9794FF;
+    color: var(--accent-soft);
 }
 
 h3 {
@@ -43,14 +92,14 @@ h3 {
     font-weight: 700;
     line-height: normal;
     text-transform: uppercase;
-    color: #9794FF;
+    color: var(--accent-soft);
 }
 
 
 
 #home,
 #contact {
-    background-color: #222222;
+    background-color: var(--surface-dark);
 }
 
 /*
@@ -59,10 +108,8 @@ NAVIGATION
 
 .container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr 2fr;
     height: 15vh;
-    grid-area:
-        "nav nav1";
 }
 
 .navlogo {
@@ -88,7 +135,7 @@ NAVIGATION
     transition: 0.5s;
     transition-timing-function: ease-in-out;
     text-decoration: underline;
-    color: #443DFF;
+    color: var(--accent);
 }
 
 .navul {
@@ -105,7 +152,7 @@ NAVIGATION
     z-index: 900;
     width: 100vw;
     height: 15vh;
-    background-color: #110E0E;
+    background-color: var(--nav-bg);
     box-shadow: 0 14px 14.9px 0 rgba(0, 0, 0, 0.25);
 }
 
@@ -123,7 +170,7 @@ nav ul li {
 
 nav ul li a {
     text-decoration: none;
-    color: #F5F5FF;
+    color: var(--on-dark);
     font-size: 1rem;
     font-weight: 500;
 }
@@ -135,7 +182,7 @@ nav ul li a {
     height: 4px;
     width: 100%;
     left: 0;
-    background-color: #443DFF;
+    background-color: var(--accent);
     transition: 0.5s;
     transition-timing-function: ease-in-out;
     transform: scaleX(0);
@@ -146,20 +193,67 @@ nav ul li a {
 }
 
 /*
+THEMA-SCHAKELAAR
+*/
+.theme-switch-menu {
+    display: none;
+}
+
+.theme-switch {
+    display: flex;
+    gap: 0.2rem;
+    border: 1px solid color-mix(in srgb, var(--on-dark) 35%, transparent);
+    border-radius: 999px;
+    max-width: 10px;
+    max-height: 25px;
+    align-self: center;
+
+    & label {
+        position: relative;
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        color: var(--on-dark);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+    }
+}
+
+.theme-switch input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.theme-switch label:has(input:checked) {
+    background-color: var(--accent);
+}
+
+.theme-switch label:has(input:focus-visible) {
+    outline: 2px solid var(--on-dark);
+    outline-offset: 2px;
+}
+
+/*
 Progress 
 */
 .progress {
     position: fixed;
     inset: 0 0 auto;
     height: 8px;
-    background: #443DFF;
+    background: var(--accent);
     transform-origin: left;
     animation: grow linear;
     animation-timeline: scroll();
     z-index: 999;
 }
+
 @keyframes grow {
-    from{scale: 0 1;}
+    from {
+        scale: 0 1;
+    }
 }
 
 /* 
@@ -192,7 +286,7 @@ HEADER
 }
 
 header {
-    background-color: #222222;
+    background-color: var(--surface-dark);
     padding: 20px;
     height: 100vh;
 
@@ -266,17 +360,17 @@ a.button {
 
 #home .button:hover {
     transition: 0.5s;
-    background-color: #F5F5FF;
-    box-shadow: 0rem 0rem 1rem #443DFF;
+    background-color: var(--on-dark);
+    box-shadow: var(--glow);
 }
 
 #home .button:hover svg path {
-    fill: #443DFF;
+    fill: var(--accent);
 }
 
 .button:hover a,
 .button:hover .button-label {
-    color: #443DFF;
+    color: var(--accent);
 }
 
 .button svg {
@@ -309,7 +403,7 @@ OVER MIJ
     height: auto;
     padding: 5rem 2rem;
     width: 100vw;
-    background-color: #22222200;
+    background-color: transparent;
 
     grid-template-areas:
         "imgabout over-mij";
@@ -391,14 +485,14 @@ OVER MIJ
     height: 12px;
     border-radius: 999px;
     overflow: hidden;
-    background: #333;
+    background: var(--track);
 }
 
 .skill-bar .bar span {
     display: block;
     width: 0;
     height: 100%;
-    background: #443DFF;
+    background: var(--bar-fill);
     transition: width 1.5s ease;
 }
 
@@ -469,13 +563,14 @@ Projecten, blog LAYOUT
     syntax: "<color>";
     inherits: true;
     initial-value: #222222;
+    /* moet letterlijk zijn (= --surface-dark) */
 }
 
 #cbcontainer {
     display: grid;
     min-height: 370vh;
     height: auto;
-    background-color: var(--cb-bg, #222222);
+    background-color: var(--cb-bg, var(--surface-dark));
 
     animation: cb-bg-change linear both;
     animation-timeline: view();
@@ -498,8 +593,8 @@ Projecten, blog LAYOUT
     height: 100%;
     pointer-events: none;
     background: linear-gradient(to left,
-            var(--cb-bg, #222222) 0%,
-            color-mix(in srgb, var(--cb-bg, #222222) 85%, transparent) 15%,
+            var(--cb-bg, var(--surface-dark)) 0%,
+            color-mix(in srgb, var(--cb-bg, var(--surface-dark)) 85%, transparent) 15%,
             transparent 100%);
     z-index: 2;
 }
@@ -560,12 +655,12 @@ PROJECTEN
 
     text-align: center;
 
-    background-color: #363636;
+    background-color: var(--card-bg);
 }
 
 #projecten #cardcontainer .card:hover {
     transition: 0.5s;
-    box-shadow: 0rem 0rem 1rem #443DFF;
+    box-shadow: var(--glow);
     z-index: 10;
     scale: 1.025;
 }
@@ -599,7 +694,7 @@ PROJECTEN
 }
 
 #projecten #cardcontainer .card .content .contenttxt p {
-    color: #F5F5FF;
+    color: var(--on-dark);
     text-align: center;
 }
 
@@ -642,10 +737,10 @@ PROJECTEN
     align-self: center;
     gap: 0.625rem;
 
-    background-color: #f5f5ff00;
+    background-color: transparent;
 
     border-radius: 1.5rem;
-    border: 2px solid #F5F5FF;
+    border: 2px solid var(--on-dark);
 }
 
 #projecten #cardcontainer .card .content .button a,
@@ -667,19 +762,19 @@ PROJECTEN
 
 #projecten #cardcontainer .card .content .button:hover {
     transition: 0.5s;
-    background-color: #f5f5ff;
+    background-color: var(--on-dark);
     text-decoration: color;
-    box-shadow: 0rem 0rem 1rem #443DFF
+    box-shadow: var(--glow)
 }
 
 #projecten #cardcontainer .card .content .button:hover .button-label {
     transition: 0.5s;
-    color: #443DFF;
+    color: var(--accent);
 }
 
 #projecten #cardcontainer .card .content .button:hover .svg path {
     transition: 0.5s;
-    fill: #443DFF;
+    fill: var(--accent);
 }
 
 
@@ -818,12 +913,12 @@ BLOG
 
     text-align: center;
 
-    background-color: #363636;
+    background-color: var(--card-bg);
 }
 
 #blog #cardcontainer .card:hover {
     transition: 0.5s;
-    box-shadow: 0rem 0rem 1rem #443DFF;
+    box-shadow: var(--glow);
     scale: 1.025;
 }
 
@@ -860,7 +955,7 @@ BLOG
 }
 
 #blog #cardcontainer .card .content .contenttxt p {
-    color: #F5F5FF;
+    color: var(--on-dark);
     text-align: center;
 }
 
@@ -887,10 +982,10 @@ BLOG
     align-items: center;
     gap: 0.625rem;
 
-    background-color: #f5f5ff00;
+    background-color: transparent;
 
     border-radius: 1.5rem;
-    border: 2px solid #F5F5FF;
+    border: 2px solid var(--on-dark);
 }
 
 #blog #cardcontainer .card .content .button a {
@@ -917,7 +1012,7 @@ CV
     display: grid;
     height: 100vh;
     width: 100vw;
-    background-color: #22222200;
+    background-color: transparent;
     grid-template-columns: repeat(2, 1fr);
     grid-template-areas:
         "imgabout cv";
@@ -973,20 +1068,20 @@ CV
     align-items: center;
     gap: 0.625rem;
 
-    background-color: #443DFF;
+    background-color: var(--accent);
 
     border-radius: 1.5rem;
 }
 
 #cv .container .text .button .cvlink .btninner:hover {
     transition: 0.5s;
-    background-color: #F5F5FF;
-    border: 0.1rem solid #443DFF;
+    background-color: var(--on-dark);
+    border: 0.1rem solid var(--accent);
 }
 
 #cv .container .text .button .cvlink .btninner:hover svg path {
     transition: 0.5s;
-    fill: #443DFF;
+    fill: var(--accent);
 }
 
 #cv .container .text .button .cvlink .btninner {
@@ -1015,7 +1110,7 @@ CONTACT
     height: 100vh;
     width: 100vw;
 
-    background-color: #222222;
+    background-color: var(--surface-dark);
 }
 
 #contact .contact {
@@ -1040,7 +1135,7 @@ CONTACT
 
 #contact .contact .container {
     display: grid;
-    color: #F5F5FF;
+    color: var(--on-dark);
 
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 2fr 1fr;
@@ -1052,7 +1147,7 @@ CONTACT
 }
 
 #contact .contact .container a {
-    color: #F5F5FF;
+    color: var(--on-dark);
     text-decoration: none;
 }
 
@@ -1113,7 +1208,7 @@ CONTACT
     align-self: start;
     rotate: 270deg;
     stroke-width: 8px;
-    stroke: #F5F5FF;
+    stroke: var(--on-dark);
 }
 
 #contact .contact .container .socials .arrow-top span {
@@ -1125,38 +1220,22 @@ CONTACT
     justify-self: center;
     rotate: 90deg;
     stroke-width: 8px;
-    color: #F5F5FF;
+    color: var(--on-dark);
 }
 
-#contact .contact .container .socials .instagram:hover .socialicon path {
+#contact .contact .container .socials :is(.instagram, .twitch, .tiktok):hover .socialicon path {
     transition-duration: 0.5s;
     scale: 1.02;
-    border: 0.1rem #443DFF;
-    box-shadow: 0rem 0rem 1rem #443DFF;
-    fill: #443DFF;
-}
-
-#contact .contact .container .socials .twitch:hover .socialicon path {
-    transition-duration: 0.5s;
-    scale: 1.02;
-    border: 0.1rem #443DFF;
-    box-shadow: 0rem 0rem 1rem #443DFF;
-    fill: #443DFF;
-}
-
-#contact .contact .container .socials .tiktok:hover .socialicon path {
-    transition-duration: 0.5s;
-    scale: 1.02;
-    border: 0.1rem #443DFF;
-    box-shadow: 0rem 0rem 1rem #443DFF;
-    fill: #443DFF;
+    border: 0.1rem var(--accent);
+    box-shadow: var(--glow);
+    fill: var(--accent);
 }
 
 #contact .contact .container .socials .arrow-top:hover .svgsvg path {
     transition-duration: 0.5s;
     scale: 1.02;
-    box-shadow: 0rem 0rem 1rem #443DFF;
-    stroke: #443DFF;
+    box-shadow: var(--glow);
+    stroke: var(--accent);
 }
 
 #contact .contact .container .socials .arrow-top span:hover {
@@ -1199,11 +1278,11 @@ ANIMATIONS
 
 @keyframes cb-bg-change {
     from {
-        --cb-bg: #222222;
+        --cb-bg: var(--surface-dark);
     }
 
     to {
-        --cb-bg: #f5f5f5;
+        --cb-bg: var(--bg);
     }
 }
 
@@ -1220,12 +1299,12 @@ ANIMATIONS
 @keyframes header-bg-animation2 {
     20% {
         opacity: 0;
-        background-color: #22222200;
+        background-color: transparent;
     }
 
     40%,
     100% {
         opacity: 1;
-        background-color: #222222;
+        background-color: var(--surface-dark);
     }
 }

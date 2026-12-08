@@ -1,8 +1,5 @@
 {
-  "devDependencies": {
-    "vite": "^8.4.2"
-  },
-  "name": "projectweek1website",
+  "name": "projectweek1website---copy",
   "version": "1.0.0",
   "type": "module",
   "description": "Aangezien er bij het maken van de website niet expliciet gewerkt is aan het responsive maken van de website, is de website enkel zichtbaar zoals gewenst wanneer het op specifieke zoom, resolutie,... wordt weergegeven. Hier enkele specificaties:\r ## Specificaties\r ### resolutie\r Het beeldscherm waarop ik de website heb gemaakt heeft een resolutie van `2560 x 1600`. De schaal die ingesteld staat in de windows-instellingen staat aangeduid op `200%`\r ![instellingen screenshot](https://i.imgur.com/fjYdHVW.png)",
@@ -21,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/crypt1c-dev/projectweek1website/issues"
   },
-  "homepage": "https://github.com/crypt1c-dev/projectweek1website#readme"
+  "homepage": "https://github.com/crypt1c-dev/projectweek1website#readme",
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
 }

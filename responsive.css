@@ -112,6 +112,21 @@
 
 /* Large tablets */
 @media (max-width: 1024px) {
+  .theme-switch {
+    display: none;
+  }
+
+  .theme-switch-menu {
+    display: flex;
+    color: var(--on-dark);
+    border: 1px solid color-mix(in srgb, var(--on-dark) 35%, transparent);
+    border-radius: 999px;
+
+    flex-direction: row;
+    gap: 0.5rem;
+
+    align-items: center;
+  }
 
   /* --- Hamburger menu: nav bar becomes logo + toggle button --- */
   #nav {
@@ -147,13 +162,15 @@
     border: none;
     cursor: pointer;
     z-index: 1000;
+
+    overflow: hidden;
   }
 
   .nav-toggle-bar {
     display: block;
     width: 26px;
     height: 3px;
-    background-color: #F5F5FF;
+    background-color: var(--on-dark);
     border-radius: 2px;
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
@@ -185,9 +202,8 @@
     gap: 2.25rem;
     width: min(75vw, 320px);
     height: 100vh;
-    height: 100dvh;
     margin: 0;
-    background-color: #110E0E;
+    background-color: var(--nav-bg);
     box-shadow: -8px 0 24px rgba(0, 0, 0, 0.4);
     transform: translateX(100%);
     transition: transform 0.35s ease;
@@ -420,6 +436,42 @@
   #contact .contact .container .socials {
     margin-top: 1rem;
   }
+
+  #proj1 .container,
+  #proj2 .container {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 2rem 1rem;
+    gap: 2rem;
+
+    align-self: center;
+  }
+
+  #proj1 .container img,
+  #proj2 .container img,
+  iframe {
+    position: static;
+    width: min(500px, 92vw);
+    height: auto;
+    margin: 0;
+  }
+
+  iframe {
+    aspect-ratio: 16 / 9;
+  }
+
+  #proj1 .container .text,
+  #proj2 .container .text {
+    max-width: 100%;
+    height: auto;
+    gap: 1.5rem;
+  }
+
+  #proj1 .container .text p,
+  #proj2 .container .text p {
+    font-size: 1rem;
+  }
 }
 
 /* Phones */
@@ -634,9 +686,16 @@
     aspect-ratio: 16 / 9;
   }
 
+  #proj1 .container .text .info,
+  #proj2 .container .text .info {
+    padding: 1rem;
+  }
+
   #proj1 .container .text,
   #proj2 .container .text {
-    width: 100%;
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
     height: auto;
     gap: 1.5rem;
   }
@@ -704,12 +763,12 @@
 @keyframes header-bg-animation2 {
   20% {
     opacity: 0;
-    background-color: #22222200;
+    background-color: transparent;
   }
 
   80%,
   100% {
     opacity: 1;
-    background-color: #222222;
+    background-color: var(--surface-dark);
   }
 }

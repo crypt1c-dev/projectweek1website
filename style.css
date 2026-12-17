@@ -28,11 +28,11 @@ TOKENS + THEMA (auto / licht / donker)
 
 /* De gebruiker kiest expliciet: overschrijf "light dark" */
 :root:has(#theme-light:checked) {
-  color-scheme: light;
+    color-scheme: light;
 }
 
 :root:has(#theme-dark:checked) {
-  color-scheme: dark;
+    color-scheme: dark;
 }
 
 .visually-hidden {
@@ -641,7 +641,7 @@ PROJECTEN
     display: flex;
     gap: 7.44rem;
 
-    align-items: center;
+    justify-self: start;
 
     transition: transform 0.5s ease;
 }
@@ -724,7 +724,8 @@ PROJECTEN
     display: flex;
     flex-direction: row;
     gap: 7.44rem;
-    align-items: center;
+    align-items: end;
+    flex-wrap: wrap;
 }
 
 #projecten #cardcontainer .card .content .button {

@@ -317,6 +317,8 @@
   .projcontainer,
   #projecten #cardcontainer,
   #blog #cardcontainer {
+    flex-wrap: nowrap;
+    align-items: center;
     gap: 1.5rem;
   }
 
